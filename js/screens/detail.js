@@ -12,7 +12,7 @@ $('#d-stops').textContent = `${r.stops} paradas`;
 $('#d-fare').textContent = `S/ ${r.fare}`;
 $('#s-walk').textContent = `${r.walkA} min · 350 m hasta la parada`;
 $('#s-bus-t').textContent = `Toma el bus ${r.id}`;
-$('#s-bus').textContent = `${r.bus} min · hacia ${r.destination || 'tu destino'}`;
+$('#s-bus').textContent = `${r.bus} min · hacia ${param('destino') || 'tu destino'}`;
 $('#s-off').textContent = `Camina ${r.walkB} min hasta tu destino`;
 $('#start').href = `trip.html?ruta=${r.id}`;
 document.title = `Ruta ${r.id} – RutaYa`;
