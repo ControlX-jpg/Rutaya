@@ -1,14 +1,16 @@
 import { $, announce, param } from '../core/utils.js';
-import { ROUTES } from '../data/data.js';
+import { getRoutesForDestination } from '../data/data.js';
 import { routeItem } from '../components/route-card.js';
 import '../core/nav.js';
 
 let mode = 'fast';
-$('#sum-dest').textContent = param('destino') || 'Universidad';
-$('#count').textContent = `${ROUTES.length} rutas encontradas`;
+const destination = param('destino') || 'Universidad';
+const routes = getRoutesForDestination(destination);
+$('#sum-dest').textContent = destination;
+$('#count').textContent = `${routes.length} rutas encontradas`;
 
 function render(){
-  const list = [...ROUTES].sort((a, b) => mode === 'fast' ? a.min - b.min : a.wait - b.wait);
+  const list = [...routes].sort((a, b) => mode === 'fast' ? a.min - b.min : a.wait - b.wait);
   $('#results-list').replaceChildren(...list.map((r, i) => routeItem(r, { best: i === 0 })));
 }
 $('#sort').addEventListener('click', () => {
