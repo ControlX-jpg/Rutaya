@@ -3,7 +3,7 @@ import { icon } from './icon.js';
 export function routeItem(r, { best = false } = {}){
   const li = document.createElement('li');
   li.innerHTML = `
-    <a class="route${best ? ' best' : ''}" href="detail.html?ruta=${r.id}"
+    <a class="route${best ? ' best' : ''}" href="detail.html?ruta=${r.id}${r.destination ? `&destino=${encodeURIComponent(r.destination)}` : ''}"
        aria-label="Ruta ${r.id}, ${r.min} minutos, sale en ${r.wait} minutos${best ? ', mejor opción' : ''}">
       ${best ? '<span class="chip" aria-hidden="true">Mejor opción</span>' : ''}
       <span class="route-head" aria-hidden="true">
