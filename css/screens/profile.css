@@ -15,3 +15,50 @@
 .swatches i:nth-child(2){background:var(--route-b)}
 .swatches i:nth-child(3){background:var(--route-c)}
 .choice .swatches{order:2}
+
+
+/* Ajustes de accesibilidad: mantener textos e indicadores dentro de cada opción. */
+.settings-page .choice{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:.75rem;
+  flex-wrap:nowrap;
+}
+.settings-page .body fieldset .choice{
+  grid-template-columns:1.5rem minmax(0,1fr) auto;
+}
+.settings-page .choice input{
+  order:0;
+  width:1.5rem;
+  height:1.5rem;
+  margin:0;
+  justify-self:center;
+}
+.settings-page .body fieldset .choice input{
+  grid-column:1;
+  grid-row:1;
+}
+.settings-page .body fieldset .choice > span:first-of-type{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  flex:initial;
+}
+.settings-page .body fieldset .choice .swatches{
+  grid-column:3;
+  grid-row:1;
+  order:0;
+  flex-basis:auto;
+  justify-self:end;
+}
+.settings-page .body > .choice > span:first-of-type{
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  flex:initial;
+}
+.settings-page .body > .choice input{
+  grid-column:2;
+  grid-row:1;
+}
