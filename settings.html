@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Ajustes de accesibilidad – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/profile.css">
+</head>
+<body data-tab="perfil">
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar"><a class="icon-btn" href="profile.html" data-back aria-label="Volver"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#back"/></svg></a><h1>Ajustes de accesibilidad</h1></header>
+<main id="main" class="body stack">
+  <p class="muted">Los cambios se aplican al instante y se recuerdan en este dispositivo.</p>
+  <fieldset><legend><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#text"/></svg>Tamaño del texto</legend><div class="stack tight">
+    <label class="choice"><input type="radio" name="text" value="md"><span>Normal</span></label>
+    <label class="choice"><input type="radio" name="text" value="lg"><span>Grande</span></label>
+    <label class="choice"><input type="radio" name="text" value="xl"><span>Muy grande</span></label></div></fieldset>
+  <fieldset><legend><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#eye"/></svg>Colores</legend><div class="stack tight">
+    <label class="choice"><input type="radio" name="theme" value="default"><span>Predeterminado</span><span class="swatches" data-theme="default" aria-hidden="true"><i></i><i></i><i></i></span></label>
+    <label class="choice"><input type="radio" name="theme" value="rg"><span>Sin rojo-verde<br><small>Protanopia y deuteranopia</small></span><span class="swatches" data-theme="rg" aria-hidden="true"><i></i><i></i><i></i></span></label>
+    <label class="choice"><input type="radio" name="theme" value="by"><span>Sin azul-amarillo<br><small>Tritanopia</small></span><span class="swatches" data-theme="by" aria-hidden="true"><i></i><i></i><i></i></span></label>
+    <label class="choice"><input type="radio" name="theme" value="hc"><span>Alto contraste</span><span class="swatches" data-theme="hc" aria-hidden="true"><i></i><i></i><i></i></span></label></div></fieldset>
+  <label class="choice"><input type="checkbox" id="motion" role="switch"><span>Reducir movimiento<br><small>Quita animaciones y transiciones</small></span></label>
+  <section class="card stack" aria-labelledby="t-prev"><h2 id="t-prev">Vista previa</h2>
+    <p><span class="badge c-R1"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bus"/></svg>R1</span> <span class="badge c-T3"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bus"/></svg>T3</span> <span class="badge c-C2"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bus"/></svg>C2</span></p>
+    <p>Así se verán los textos y las líneas de bus con tus ajustes.</p></section>
+  <button type="button" id="reset" class="btn btn-outline"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#refresh"/></svg>Restablecer ajustes</button>
+</main>
+</div></div>
+<script type="module" src="js/screens/settings.js"></script>
+</body>
+</html>

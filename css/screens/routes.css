@@ -1,0 +1,8 @@
+.od-summary{display:grid;gap:.5rem}
+.od-summary p{display:flex;align-items:center;gap:.6rem}
+.od-summary .ic{color:var(--primary)}
+.live-note{display:flex;justify-content:center;align-items:center;gap:.4rem;color:var(--muted);font-size:.85rem}
+.live-note .ic{width:1rem;height:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip-link{padding:.5rem 1rem;border-radius:2rem;background:var(--surface);color:var(--primary-dark);border-color:var(--line)}
+.chip-link .ic{color:var(--primary)}

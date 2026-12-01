@@ -1,0 +1,6 @@
+.brand{flex:none;padding:1.25rem var(--gap) 0;text-align:center;background:var(--surface)}
+.wordmark{display:flex;align-items:center;justify-content:center;gap:.4rem;font-size:1.9rem;font-weight:800;color:var(--primary);letter-spacing:-.02em}
+.wordmark .ic{width:2rem;height:2rem}
+.welcome{display:grid;gap:1rem;align-content:center;text-align:center;background:var(--surface)}
+.hero{width:min(100%,17rem);height:auto;margin-inline:auto}
+.welcome h1{font-size:1.6rem;line-height:1.2}

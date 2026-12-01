@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Detalle de ruta – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/detail.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar"><a class="icon-btn" href="results.html" data-back aria-label="Volver"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#back"/></svg></a><h1>Detalle de ruta</h1>
+  <button type="button" id="fav" class="icon-btn" aria-pressed="false" aria-label="Guardar en favoritos"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#star"/></svg></button></header>
+<main id="main" class="body flush">
+  <svg class="map" viewBox="0 0 320 200" role="img" aria-label="Mapa de la ruta desde tu ubicación hasta Universidad"><use href="assets/icons.svg#map-art"/></svg>
+  <div class="sheet stack">
+    <div class="row-start"><span class="badge badge-lg" id="d-badge">R1</span>
+      <div><p class="big">Universidad</p><p class="muted" id="d-next">Próximo bus en 5 min</p></div></div>
+    <ul class="facts">
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"/></svg><span id="d-min">22 min</span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bus"/></svg><span id="d-stops">4 paradas</span></li>
+      <li><span id="d-fare">S/ 2.50</span></li>
+    </ul>
+    <ol class="steps">
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#walk"/></svg><span><strong>Camina a Av. Principal</strong><br><small id="s-walk">5 min · 350 m hasta la parada</small></span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bus"/></svg><span><strong id="s-bus-t">Toma el bus R1</strong><br><small id="s-bus">14 min · hacia Universidad</small></span></li>
+      <li><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg><span><strong>Baja en Universidad</strong><br><small id="s-off">Camina 3 min hasta tu destino</small></span></li>
+    </ol>
+    <a id="start" class="btn btn-primary" href="trip.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#navigate"/></svg>Iniciar viaje</a>
+  </div>
+</main>
+</div></div>
+<script type="module" src="js/screens/detail.js"></script>
+</body>
+</html>

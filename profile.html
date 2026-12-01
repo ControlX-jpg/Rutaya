@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Perfil – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/profile.css">
+</head>
+<body data-tab="perfil">
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar topbar-green">
+  <div class="profile-head"><span class="avatar" id="avatar" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"/></svg></span>
+    <div><h1 id="p-name">Invitado</h1><p class="sub" id="p-sub">Inicia sesión para guardar tus datos</p></div></div>
+</header>
+<main id="main" class="body stack">
+  <section id="data-card" class="card stack" aria-labelledby="t-data" hidden>
+    <h2 id="t-data">Mis datos</h2>
+    <dl class="data"><div><dt>Nombre</dt><dd id="d-name"></dd></div><div><dt>Correo</dt><dd id="d-email"></dd></div></dl>
+  </section>
+  <section class="card stack" aria-labelledby="t-hist"><h2 id="t-hist">Historial de viajes</h2>
+    <p id="hist-empty">Aún no tienes viajes completados.</p><ul id="hist" class="stack"></ul></section>
+  <div id="guest-actions" class="stack">
+    <a class="btn btn-primary" href="login.html">Iniciar sesión</a>
+    <a class="btn btn-outline" href="register.html">Crear cuenta</a>
+  </div>
+  <nav aria-label="Opciones de perfil"><ul class="menu">
+    <li><a class="menu-item" href="settings.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#eye"/></svg><span><strong>Ajustes de accesibilidad</strong><br><small>Tamaño del texto y colores</small></span><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"/></svg></a></li>
+    <li><a class="menu-item" href="favorites.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#star"/></svg><span><strong>Mis favoritos</strong><br><small>Rutas y lugares guardados</small></span><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron"/></svg></a></li>
+  </ul></nav>
+  <button type="button" id="logout" class="btn btn-outline" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#logout"/></svg>Cerrar sesión</button>
+</main>
+</div></div>
+<script type="module" src="js/screens/profile.js"></script>
+</body>
+</html>

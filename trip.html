@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Viaje en curso – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/trip.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar topbar-green"><a class="icon-btn" href="detail.html" data-back aria-label="Volver"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#back"/></svg></a>
+  <div><h1>Viaje en curso</h1><p class="sub" id="t-sub">Cargando…</p></div>
+  <button type="button" class="icon-btn" aria-label="Notificaciones"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bell"/></svg></button></header>
+<main id="main" class="body flush">
+  <section id="empty" class="card stack" hidden style="margin:var(--gap)"><h2>No tienes un viaje en curso</h2><p>Busca una ruta y pulsa «Iniciar viaje».</p><a class="btn btn-primary" href="home.html">Buscar ruta</a></section>
+  <section id="summary" class="card stack" hidden style="margin:var(--gap)" aria-labelledby="t-sum"><h2 id="t-sum">Resumen del viaje</h2><dl class="data" id="sum-data"></dl><a class="btn btn-primary" href="home.html">Volver al inicio</a></section>
+  <div id="live">
+  <section class="card stepper-card" aria-label="Paradas del viaje">
+    <ol class="stepper" id="stepper"></ol>
+  </section>
+  <div class="map-wrap">
+    <div id="map" role="region" aria-label="Mapa del viaje con la ruta y la posición del bus"></div>
+    <p class="remaining"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"/></svg><span>Tiempo restante<br><strong id="t-rem">–</strong></span></p>
+  </div>
+  <div class="sheet stack">
+    <div class="row"><p class="dest-line"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg><span><strong id="t-dest">Universidad</strong><br><small>Te avisaremos cuando debas bajar</small></span></p>
+      <button type="button" id="alert-btn" class="icon-btn" aria-pressed="true" aria-label="Aviso de bajada activado"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bell"/></svg></button></div>
+    <a class="btn btn-outline" href="report.html"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#alert"/></svg>Reportar incidencia</a>
+    <button type="button" id="finish" class="btn btn-text">Finalizar viaje</button>
+  </div>
+  </div>
+</main>
+</div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="js/screens/trip.js"></script>
+</body>
+</html>

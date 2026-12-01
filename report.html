@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Reportar incidencia – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/report.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar topbar-green"><a class="icon-btn" href="trip.html" data-back aria-label="Volver"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#back"/></svg></a><h1>Reportar incidencia</h1></header>
+<main id="main" class="body">
+  <form id="report-form" class="stack" novalidate>
+    <p class="card route-chip"><span class="badge c-R1" id="r-badge"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bus"/></svg>R1</span><span><strong>Av. Principal – Universidad</strong><br><small>Tu viaje actual</small></span></p>
+    <fieldset aria-describedby="type-err"><legend>¿Qué ha ocurrido?</legend>
+      <div class="stack tight" id="options"></div><p id="type-err" class="error" hidden></p></fieldset>
+    <div class="field"><label for="desc">Cuéntanos más (opcional)</label>
+      <textarea id="desc" rows="3" maxlength="250" placeholder="Describe lo sucedido…"></textarea>
+      <p class="counter" aria-live="off"><span id="count">0</span>/250</p></div>
+    <div class="field"><label for="photo" class="btn btn-outline"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#camera"/></svg>Añadir una foto (opcional)</label>
+      <input id="photo" class="sr-only" type="file" accept="image/*"><p id="photo-name" class="muted" role="status"></p></div>
+    <p class="muted">Tu reporte nos ayuda a mejorar el servicio para todos.</p>
+    <button type="submit" class="btn btn-primary">Enviar reporte</button>
+  </form>
+</main>
+</div></div>
+<script type="module" src="js/screens/report.js"></script>
+</body>
+</html>

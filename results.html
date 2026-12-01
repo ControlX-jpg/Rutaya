@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Rutas disponibles – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/routes.css">
+</head>
+<body data-tab="rutas">
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar"><a class="icon-btn" href="home.html" data-back aria-label="Volver"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#back"/></svg></a><h1>Rutas disponibles</h1></header>
+<main id="main" class="body stack">
+  <section class="card od-summary" aria-label="Tu viaje">
+    <p><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#target"/></svg>Tu ubicación actual</p>
+    <p><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg><strong id="sum-dest">Universidad</strong></p>
+  </section>
+  <div class="row"><p id="count">3 rutas encontradas</p>
+    <button type="button" id="sort" class="btn btn-text btn-sm"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#dots"/></svg><span id="sort-label">Más rápidas</span></button></div>
+  <ul id="results-list" class="route-list"></ul>
+  <p class="live-note"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#refresh"/></svg>Horarios actualizados en tiempo real</p>
+</main>
+</div></div>
+<script type="module" src="js/screens/results.js"></script>
+</body>
+</html>

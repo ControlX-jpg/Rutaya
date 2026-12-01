@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Favoritos – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/routes.css">
+</head>
+<body data-tab="favoritos">
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar topbar-green"><h1>Favoritos</h1></header>
+<main id="main" class="body stack">
+  <section class="stack" aria-labelledby="t-fr"><h2 id="t-fr">Rutas guardadas</h2>
+    <ul id="fav-list" class="route-list"></ul>
+    <div id="fav-empty" class="card empty" hidden><p><strong>Aún no tienes rutas favoritas</strong></p>
+      <p class="muted">Abre una ruta y toca la estrella para guardarla aquí.</p>
+      <a class="btn btn-outline" href="results.html">Ver rutas</a></div></section>
+  <section class="stack" aria-labelledby="t-pl"><h2 id="t-pl">Lugares frecuentes</h2>
+    <ul class="chips">
+      <li><a class="chip-link" href="results.html?destino=Casa"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#home"/></svg>Casa</a></li>
+      <li><a class="chip-link" href="results.html?destino=Universidad"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg>Universidad</a></li>
+      <li><a class="chip-link" href="results.html?destino=Trabajo"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"/></svg>Trabajo</a></li>
+    </ul></section>
+</main>
+</div></div>
+<script type="module" src="js/screens/favorites.js"></script>
+</body>
+</html>

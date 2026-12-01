@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Iniciar sesión – RutaYa</title>
+  <script src="js/core/theme-init.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens/welcome.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
+<p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+<div class="device"><div class="screen">
+<header class="topbar"><a class="icon-btn" href="index.html" data-back aria-label="Volver"><svg class="ic" aria-hidden="true" focusable="false"><use href="assets/icons.svg#back"/></svg></a><h1>Iniciar sesión</h1></header>
+<main id="main" class="body">
+  <form id="login-form" class="stack" novalidate>
+    <div class="field"><label for="email">Correo electrónico</label>
+      <input id="email" type="email" autocomplete="email" required aria-describedby="email-err">
+      <p id="email-err" class="error" hidden></p></div>
+    <div class="field"><label for="pass">Contraseña</label>
+      <input id="pass" type="password" autocomplete="current-password" required aria-describedby="pass-err">
+      <p id="pass-err" class="error" hidden></p></div>
+    <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+    <a class="btn btn-outline" href="home.html">Continuar como invitado</a>
+    <p class="center">¿No tienes cuenta? <a class="link" href="register.html">Crear cuenta</a></p>
+  </form>
+</main>
+</div></div>
+<script type="module" src="js/screens/login.js"></script>
+</body>
+</html>
