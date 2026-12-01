@@ -5,22 +5,28 @@
   --route-a:var(--primary); --route-b:#1d4ed8; --route-c:#6d28d9;
   --ink:#14201a; --muted:#4a5750; --line:#d3ddd6; --bg:#f2f6f3; --surface:#fff; --error:#b42318;
   --shadow:0 .25rem 1rem rgba(6,78,43,.12); --r:1.125rem; --gap:1rem;
+  --text-scale:1;
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
-/* Temas para daltonismo y alto contraste (se aplican con data-theme en <html>) */
+/* Temas para daltonismo y alto contraste */
 [data-theme="rg"]{--primary:#0a5c99;--primary-dark:#07426e;--primary-soft:#e3eef8;--grad-start:#1479c4;--route-b:#a34100;--route-c:#7a5c00}
 [data-theme="by"]{--primary:#9d174d;--primary-dark:#6f0f36;--primary-soft:#fbe6ef;--grad-start:#be1f62;--route-b:#0f766e;--route-c:#374151}
-[data-theme="hc"]{--primary:#000;--primary-dark:#000;--primary-soft:#fff;--grad-start:#000;--route-b:#003a8c;--route-c:#5a1a8c;--ink:#000;--muted:#111;--line:#000;--bg:#fff;--shadow:none}
-/* Tamaño de texto: todo el diseño usa rem, así que escala completo */
-html[data-text="lg"]{font-size:125%}
-html[data-text="xl"]{font-size:150%}
-html[data-motion="reduce"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[data-theme="hc"]{--primary:#000;--primary-dark:#000;--primary-soft:#fff;--grad-start:#000;--route-b:#003a8c;--route-c:#5a1a8c}
+/* Escala tipográfica: el tamaño raíz permanece fijo para no agrandar paddings, alturas ni marcos. */
+html[data-text="lg"]{--text-scale:1.2}
+html[data-text="xl"]{--text-scale:1.4}
+html[data-text="md"],html:not([data-text]){--text-scale:1}
+html[data-text-fixed]{--text-scale:1}
+html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:16px;color:var(--ink);line-height:1.5;
-  background:linear-gradient(160deg,#e3f2e9,#b9d8c5)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:16px}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:16px;color:var(--ink);line-height:1.5;background:linear-gradient(160deg,#e3f2e9,#b9d8c5)}
+/* La escala se aplica a tipografía, no a las dimensiones geométricas. */
+body :is(p,h1,h2,h3,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1rem * var(--text-scale))}
+body :is(h1,h2,h3){line-height:1.25}
+body :is(button,input,textarea,select){font-family:inherit}
 [data-theme="hc"] body{background:#d9d9d9}
 h1,h2,h3,p,ul,ol,figure,dl{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -30,18 +36,11 @@ button,input,textarea{font:inherit;color:inherit}
 h2{font-size:1.15rem}
 .muted,small{color:var(--muted)}
 small{font-size:.85rem}
-
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip-link{position:absolute;left:.5rem;top:-5rem;background:#000;color:#fff;padding:.75rem 1rem;border-radius:.5rem;z-index:50}
 .skip-link:focus{top:.5rem}
-/* Foco visible: anillo blanco + negro, legible sobre cualquier fondo */
 :focus-visible{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 6px #111}
-
-/* ----- Marco de teléfono -----
-   El marco es hardware: usa px para que NO cambie con el tamaño de texto
-   (que escala el font-size de <html>). Solo el contenido de .screen escala. */
-.device{position:relative;width:min(100%,392px);height:min(864px,calc(100dvh - 32px));padding:10px;border-radius:48px;flex:none;
-  background:#0f1512;box-shadow:0 0 0 2px #2a332e,0 32px 64px rgba(6,40,22,.35)}
+.device{position:relative;width:min(100%,392px);height:min(864px,calc(100dvh - 32px));padding:10px;border-radius:48px;flex:none;background:#0f1512;box-shadow:0 0 0 2px #2a332e,0 32px 64px rgba(6,40,22,.35)}
 .device::before{content:"";position:absolute;top:18px;left:50%;translate:-50% 0;width:96px;height:24px;border-radius:16px;background:#0f1512;z-index:5}
 .screen{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;border-radius:38px;background:var(--bg);isolation:isolate}
 .statusbar{display:flex;justify-content:space-between;align-items:center;padding:11px 26px 6px;font-size:13px;line-height:1.5;font-weight:700;background:var(--surface);flex:none}
@@ -50,23 +49,33 @@ small{font-size:.85rem}
 .sb-r i{width:3px;background:currentColor;border-radius:1px}
 .sb-r i:nth-child(1){height:6px}.sb-r i:nth-child(2){height:9px}.sb-r i:nth-child(3){height:12px}
 .sb-r b{width:18px;height:9px;margin-left:6px;border:2px solid currentColor;border-radius:3px}
-.body{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:var(--gap)}
+.body{flex:1;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:var(--gap)}
 .body.flush{padding:0}
-.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-content:start}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-content:start;min-width:0}
 .stack.tight{gap:.6rem}
-.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
-
-.topbar{flex:none;display:flex;align-items:center;gap:.5rem;padding:.4rem var(--gap) .75rem;background:var(--surface)}
-.topbar h1{font-size:1.25rem;line-height:1.25}
-.topbar>div,.topbar>h1{flex:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
+.topbar{flex:none;display:flex;align-items:center;gap:.5rem;padding:.4rem var(--gap) .75rem;background:var(--surface);min-width:0}
+.topbar h1{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
+.topbar>div,.topbar>h1{flex:1;min-width:0}
 .topbar-green{background:var(--grad);color:#fff}
 .topbar-green .sub,.topbar-green small{color:#fff}
 .sub{font-size:.9rem}
-
-/* En móvil real: pantalla completa, sin marco */
 @media (max-width:30rem){
-  body{display:block;padding:0}
-  .device{width:100%;height:100dvh;padding:0;border-radius:0;box-shadow:none;background:transparent}
-  .device::before,.statusbar{display:none}
-  .screen{border-radius:0}
+ body{display:block;padding:0}
+ .device{width:100%;height:100dvh;padding:0;border-radius:0;box-shadow:none;background:transparent}
+ .device::before,.statusbar{display:none}
+ .screen{border-radius:0}
 }
+/* Reglas de tipografía escalable: conservan la jerarquía de cada componente. */
+html[data-text="lg"] body :is(.topbar h1,.brand-name,.wordmark,.welcome h1,.big,.route-time,.remaining strong,.avatar){font-size:calc(1.2em * var(--text-scale))}
+html[data-text="xl"] body :is(.topbar h1,.brand-name,.wordmark,.welcome h1,.big,.route-time,.remaining strong,.avatar){font-size:calc(1.2em * var(--text-scale))}
+html[data-text="lg"] body :is(h1,h2,h3,p,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1rem * var(--text-scale))}
+html[data-text="xl"] body :is(h1,h2,h3,p,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1rem * var(--text-scale))}
+html[data-text-fixed] body :is(p,h1,h2,h3,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:revert}
+
+html[data-text="lg"] body h2{font-size:calc(1.15rem * var(--text-scale))}
+html[data-text="xl"] body h2{font-size:calc(1.15rem * var(--text-scale))}
+html[data-text="lg"] body small{font-size:calc(.85rem * var(--text-scale))}
+html[data-text="xl"] body small{font-size:calc(.85rem * var(--text-scale))}
+html[data-text="lg"] body .topbar h1{font-size:calc(1.25rem * var(--text-scale))}
+html[data-text="xl"] body .topbar h1{font-size:calc(1.25rem * var(--text-scale))}
