@@ -24,7 +24,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:16px}
 body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:16px;color:var(--ink);line-height:1.5;background:linear-gradient(160deg,#e3f2e9,#b9d8c5)}
 /* La escala se aplica a tipografía, no a las dimensiones geométricas. */
-body :is(p,h1,h2,h3,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1em * var(--text-scale))}
+body :is(p,h1,h2,h3,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1rem * var(--text-scale))}
 body :is(h1,h2,h3){line-height:1.25}
 body :is(button,input,textarea,select){font-family:inherit}
 [data-theme="hc"] body{background:#d9d9d9}
@@ -69,4 +69,13 @@ small{font-size:.85rem}
 /* Reglas de tipografía escalable: conservan la jerarquía de cada componente. */
 html[data-text="lg"] body :is(.topbar h1,.brand-name,.wordmark,.welcome h1,.big,.route-time,.remaining strong,.avatar){font-size:calc(1.2em * var(--text-scale))}
 html[data-text="xl"] body :is(.topbar h1,.brand-name,.wordmark,.welcome h1,.big,.route-time,.remaining strong,.avatar){font-size:calc(1.2em * var(--text-scale))}
+html[data-text="lg"] body :is(h1,h2,h3,p,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1rem * var(--text-scale))}
+html[data-text="xl"] body :is(h1,h2,h3,p,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:calc(1rem * var(--text-scale))}
 html[data-text-fixed] body :is(p,h1,h2,h3,li,dt,dd,label,legend,small,strong,b,em,a,button,input,textarea,select,summary,figcaption){font-size:revert}
+
+html[data-text="lg"] body h2{font-size:calc(1.15rem * var(--text-scale))}
+html[data-text="xl"] body h2{font-size:calc(1.15rem * var(--text-scale))}
+html[data-text="lg"] body small{font-size:calc(.85rem * var(--text-scale))}
+html[data-text="xl"] body small{font-size:calc(.85rem * var(--text-scale))}
+html[data-text="lg"] body .topbar h1{font-size:calc(1.25rem * var(--text-scale))}
+html[data-text="xl"] body .topbar h1{font-size:calc(1.25rem * var(--text-scale))}
