@@ -12,68 +12,48 @@
 .link{display:inline-flex;align-items:center;min-height:3rem;color:var(--primary);font-weight:700}
 .accent{color:var(--primary)}
 .dot{position:absolute;top:.6rem;right:.65rem;width:.6rem;height:.6rem;border-radius:50%;background:#fff;border:2px solid var(--primary)}
-
-.field{display:grid;gap:.375rem}
+.field{display:grid;gap:.375rem;min-width:0}
 label,legend{font-weight:700}
-legend{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;padding:0}
-input[type=text],input[type=email],input[type=password],textarea{width:100%;min-height:3rem;padding:.75rem 1rem;border:2px solid #6b7a71;border-radius:.9rem;background:var(--surface)}
+legend{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;padding:0;flex-wrap:wrap}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;min-width:0;min-height:3rem;padding:.75rem 1rem;border:2px solid #6b7a71;border-radius:.9rem;background:var(--surface)}
 [data-theme="hc"] input,[data-theme="hc"] textarea{border-color:#000}
 input[aria-invalid="true"]{border-color:var(--error)}
-.input-wrap{position:relative}
+.input-wrap{position:relative;min-width:0}
 .input-wrap .ic{position:absolute;left:.9rem;top:50%;translate:0 -50%;color:var(--primary);pointer-events:none}
 .input-wrap input{padding-left:2.9rem}
 .error{color:var(--error);font-size:.95rem;font-weight:600}
 .counter{text-align:right;font-size:.85rem;color:var(--muted)}
 fieldset{border:0;margin:0;padding:0;min-inline-size:0}
-
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--gap);box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--gap);box-shadow:var(--shadow);min-width:0}
 .notice{padding:.75rem 1rem;border-radius:1rem;background:var(--primary-soft);color:var(--primary-dark);font-weight:700;border:2px solid var(--primary)}
 .empty{text-align:center;display:grid;gap:.6rem}
-
-/* Insignias de línea: siempre llevan texto, el color no es la única pista */
-.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border-radius:.75rem;color:#fff;font-weight:800;background:var(--route-a)}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .7rem;border-radius:.75rem;color:#fff;font-weight:800;background:var(--route-a);max-width:100%;overflow-wrap:anywhere}
 .badge .ic{width:1.1rem;height:1.1rem}
 .badge-lg{font-size:1.4rem;padding:.5rem .9rem}
 .c-R1{background:var(--route-a)}.c-T3{background:var(--route-b)}.c-C2{background:var(--route-c)}
 .chip{display:inline-block;padding:.15rem .65rem;border-radius:2rem;background:var(--primary-soft);color:var(--primary-dark);font-weight:700;font-size:.8rem;border:1px solid var(--primary)}
-
-/* Tarjetas de ruta */
-.route-list{display:grid;gap:.75rem}
-.route{display:grid;gap:.6rem;padding:.9rem 1rem;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);color:inherit;text-decoration:none;box-shadow:var(--shadow)}
+.route-list{display:grid;gap:.75rem;min-width:0}
+.route{display:grid;gap:.6rem;padding:.9rem 1rem;border:2px solid var(--line);border-radius:var(--r);background:var(--surface);color:inherit;text-decoration:none;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
 .route.best{border-color:var(--primary)}
 .route:hover{border-color:var(--primary)}
-.route-head{display:flex;align-items:center;gap:.75rem}
-.route-head>span:nth-of-type(2){flex:1}
+.route-head{display:flex;align-items:center;gap:.75rem;min-width:0}
+.route-head>span:nth-of-type(2){flex:1;min-width:0}
 .route-time{font-size:1.35rem;font-weight:800;line-height:1.1}
-.route-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:.6rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.route-meta{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5rem .8rem;padding-top:.6rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .route-meta span{display:inline-flex;align-items:center;gap:.3rem}
 .route-meta .ic{width:1.1rem;height:1.1rem}
-.route.mini{display:flex;align-items:center;gap:.75rem}
-.route.mini>span:nth-child(2){flex:1}
-.fav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center}
-
-/* Opciones (radio/checkbox) */
-.choice{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.6rem 1rem;border:2px solid var(--line);border-radius:1rem;background:var(--surface);cursor:pointer;font-weight:600}
+.route.mini{display:flex;align-items:center;gap:.75rem;min-width:0}
+.route.mini>span:nth-child(2){flex:1;min-width:0}
+.fav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center;min-width:0}
+.choice{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.6rem 1rem;border:2px solid var(--line);border-radius:1rem;background:var(--surface);cursor:pointer;font-weight:600;min-width:0;flex-wrap:wrap}
 .choice input{order:3;flex:none;width:1.5rem;height:1.5rem;margin-left:auto;accent-color:var(--primary)}
-.choice>span:first-of-type{flex:1}
+.choice>span:first-of-type{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere}
 .choice:has(input:checked){border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 2px var(--primary)}
 .choice .ic{color:var(--primary)}
-
-/* Barra de pestañas inferior */
 .tabbar{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;padding:.35rem .35rem .6rem;background:var(--surface);border-top:1px solid var(--line)}
-.tabbar a{display:grid;justify-items:center;align-content:center;gap:.1rem;min-height:3.5rem;min-width:0;padding:.3rem .1rem;border-radius:1rem;color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:600;text-align:center}
+.tabbar a{display:grid;justify-items:center;align-content:center;gap:.1rem;min-height:3.5rem;min-width:0;padding:.3rem .1rem;border-radius:1rem;color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:600;text-align:center;overflow-wrap:anywhere;line-height:1.2}
 .tabbar a[aria-current]{background:var(--primary-soft);color:var(--primary-dark);font-weight:800;box-shadow:inset 0 0 0 2px var(--primary)}
-
 .center{text-align:center}
-
-/* Con texto grande, las etiquetas de la barra inferior se limitan (como en iOS/Android)
-   para que palabras como "Favoritos" no se partan; los iconos y el área táctil siguen grandes. */
-html[data-text="lg"] .tabbar a{font-size:.7rem}
-html[data-text="xl"] .tabbar a{font-size:.6rem}
-
-/* Con texto grande, las opciones con muestras de color pasan las muestras a una segunda línea */
-html[data-text="lg"] .choice,html[data-text="xl"] .choice{flex-wrap:wrap}
-html[data-text="lg"] .choice>span:first-of-type,html[data-text="xl"] .choice>span:first-of-type{flex:1 1 0;min-width:0}
-html[data-text="lg"] .choice input,html[data-text="xl"] .choice input{order:2}
+html[data-text="lg"] .tabbar a,html[data-text="xl"] .tabbar a{font-size:calc(.85rem * var(--text-scale));}
 html[data-text="lg"] .choice .swatches,html[data-text="xl"] .choice .swatches{order:3;flex-basis:100%}
 .choice>span{min-width:0}
